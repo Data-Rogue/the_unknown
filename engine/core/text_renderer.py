@@ -76,7 +76,7 @@ def parse_node(node):
         "text": None,
         "choices": None,
         "next": None,
-        "commands": {}
+        "commands": []
     }
     
 
@@ -99,7 +99,8 @@ def parse_node(node):
                 parsed["next"] = value
 
             case "commands":
-                parsed["commands"] = value
+                parsed["commands"].extend(value)
+                
 
             case _:
                 print(f"Unknown command: {key}")
@@ -128,14 +129,16 @@ def execute_node(data):
     if parsed["choices"] is not None:
         user_picked = handle_choices(parsed["choices"])
 
-    if parsed["commands"] is not None:
+    if parsed["commands"]:
+        print(parsed)
+        time.sleep(7)
         handle_commands(parsed["commands"])
 
     if user_picked:
         execute_node(data)
 
     #TODO: Add logic to handle error on key missing
-    if parsed["next"] is not None:
+    if parsed["next"] != None:
         if parsed["next"] is not "end":
             current_node = parsed["next"]
             execute_node(data)
