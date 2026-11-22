@@ -128,8 +128,8 @@ def execute_node(data):
     if parsed["choices"] is not None:
         user_picked = handle_choices(parsed["choices"])
 
-    if parsed[commands] is not None:
-        handle_commands()
+    if parsed["commands"] is not None:
+        handle_commands(parsed["commands"])
 
     if user_picked:
         execute_node(data)

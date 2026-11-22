@@ -10,22 +10,7 @@ def clear_terminal():#It uh... clear the terminal. Yeah.
 	else:
 		subprocess.run(["clear"], check=False)
 
-def get_username():
-    pass
 
-
-COMMANDS = {
-    "clear": clear_terminal(),
-    "get_name": get_username()
-}
-
-def commands(cmd = "",):
-    """
-    Command module for terminal. (e.g. runs commands)
-
-    cmd = command
-    """
-    pass
 
 
 def sterilize_input(input = None):
@@ -73,4 +58,27 @@ def get_input(
         except ValueError:
             print("Error, please use True/False")
              
+
+
+def get_username():
+    return get_input("Your username: ", str, True)
+
+COMMANDS = {
+    "clear": clear_terminal,
+    "get_name": get_username
+}
+
         
+def commands(cmd = ""):
+    """
+    Command module for terminal. (e.g. runs commands)
+
+    cmd = command
+    """
+
+    for i in COMMANDS:
+        if cmd == i:
+            COMMANDS[i]()
+        else:
+            sys.exit(f"Error: Unknown command -> {cmd}")
+
