@@ -63,6 +63,10 @@ def get_default_settings(data) -> dict:
     return data["default_settings"]
         
 
+def handle_commands(data):
+    commands.commands(data)
+
+
 def parse_node(node):
 
 
@@ -71,7 +75,8 @@ def parse_node(node):
         "settings": default_settings.copy(),
         "text": None,
         "choices": None,
-        "next": None
+        "next": None,
+        "commands": {}
     }
     
 
@@ -93,6 +98,8 @@ def parse_node(node):
             case "next":#if no choices node. make a check
                 parsed["next"] = value
 
+            case "commands":
+                parsed["commands"] = value
 
             case _:
                 print(f"Unknown command: {key}")
@@ -120,6 +127,9 @@ def execute_node(data):
 
     if parsed["choices"] is not None:
         user_picked = handle_choices(parsed["choices"])
+
+    if parsed[commands] is not None:
+        handle_commands()
 
     if user_picked:
         execute_node(data)

@@ -10,9 +10,13 @@ def clear_terminal():#It uh... clear the terminal. Yeah.
 	else:
 		subprocess.run(["clear"], check=False)
 
+def get_username():
+    pass
+
 
 COMMANDS = {
-     "clear": clear_terminal()
+    "clear": clear_terminal(),
+    "get_name": get_username()
 }
 
 def commands(cmd = "",):
