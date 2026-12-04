@@ -130,8 +130,6 @@ def execute_node(data):
         user_picked = handle_choices(parsed["choices"])
 
     if parsed["commands"]:
-        print(parsed)
-        time.sleep(7)
         handle_commands(parsed["commands"][0]["command"])#HACK Needs to be replaced!!
 
     if user_picked:
