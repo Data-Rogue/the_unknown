@@ -75,10 +75,16 @@ def commands(cmd = ""):
 
     cmd = command
     """
+    parsed_num = 0 # How deep its searched to find a command
 
     for i in COMMANDS:
         if cmd == i:
+            parsed_num += 1
             COMMANDS[i]()
-        else:
-            sys.exit(f"Error: Unknown command -> {cmd}")
+
+    if parsed_num == 0:
+        sys.exit(f"Error: Unknown command -> {cmd}")
+
+    
+
 
