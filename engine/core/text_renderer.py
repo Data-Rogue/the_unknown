@@ -167,7 +167,8 @@ def handle_interlude(interlude_dict):
 #take string, format it, check if arguments are supported, then rejoin arguments into string for print
 #TODO: Handle custom word printing like: "... and I saw a {type_speed=0.04}letter{/type_speed} on the desk."
 def text_commands(str):
-    pass
+    pass#command list -> search for command -> return command as complete string (temporary)
+    #Need save system to work to return 'player_name'
 
         
 def handle_text(value, node_settings):
