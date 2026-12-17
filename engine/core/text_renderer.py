@@ -163,14 +163,19 @@ def handle_interlude(interlude_dict):
             case _:
                 print(f"Unknown interlude command: {command}")
 
-            
+
+#take string, format it, check if arguments are supported, then rejoin arguments into string for print
+#TODO: Handle custom word printing like: "... and I saw a {type_speed=0.04}letter{/type_speed} on the desk."
+def text_commands(str):
+    pass
+
         
 def handle_text(value, node_settings):
     match node_settings["effect"]:
         
         case "regular":
             text_effects.typewriter_text(
-                value,
+                value,#New function here
                 speed = node_settings["speed"],
                 speed_random = 0,
                 newline_amount = node_settings["newline"],
